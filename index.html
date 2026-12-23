@@ -455,9 +455,8 @@
         <h2 class="hp-contact-h2">Let's create your<br>personalised plan</h2>
         <p class="hp-contact-body">Fill in your details below and I'll be in touch to help you book your consultation and start your skin journey.</p>
       </div>
-      <!-- TODO: Replace YOUR_FORM_ID with actual Formspree form ID -->
-      <form class="hp-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry — Char's Beauty Room">
+      <!-- The form opens WhatsApp with the enquiry written out; the client presses send. -->
+      <form class="hp-form" id="enquiryForm" action="https://wa.me/61421043757" method="get" target="_blank">
         <div class="hp-form-row">
           <div class="hp-form-group">
             <label for="hf-name">Your Name <span class="form-required">*</span></label>
@@ -489,8 +488,23 @@
           <label for="hf-message">Message</label>
           <textarea id="hf-message" name="message" rows="4" placeholder="Tell me a little more about your skin goals..."></textarea>
         </div>
-        <button type="submit" class="hp-form-submit">Send Enquiry</button>
+        <button type="submit" class="hp-form-submit">Send on WhatsApp</button>
+        <p style="margin:0;font-size:.9rem;line-height:1.6;">This opens WhatsApp with your details filled in. Press send there and Char gets your message. No WhatsApp? Call <a href="tel:0421043757" style="text-decoration:underline;">0421 043 757</a>.</p>
       </form>
+      <script>
+      (function () {
+        var f = document.getElementById('enquiryForm');
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var v = function (n) { return (f.elements[n].value || '').trim(); };
+          var t = ["Hi Char, I have an enquiry from your website.", "", "Name: " + v('name'), "Phone: " + v('phone'), "Email: " + v('email'), "Main concern: " + v('concern')];
+          if (v('message')) t.push("Message: " + v('message'));
+          var u = 'https://wa.me/61421043757?text=' + encodeURIComponent(t.join('\n'));
+          var w = window.open(u, '_blank');
+          if (w) { w.opener = null; } else { location.href = u; }
+        });
+      })();
+      </script>
     </div>
   </section>
 
